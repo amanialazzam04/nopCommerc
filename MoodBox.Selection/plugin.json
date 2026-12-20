@@ -1,0 +1,11 @@
+{
+  "Group": "Misc",
+  "FriendlyName": "MoodBox product selection",
+  "SystemName": "Misc.MoodBoxSelection",
+  "Version": "1.0",
+  "SupportedVersions": ["5.00"],
+  "Author": "MoodBox",
+  "DisplayOrder": 30,
+  "FileName": "MoodBox.Selection.dll",
+  "Description": "Local product selection and merchandise budget validation."
+}

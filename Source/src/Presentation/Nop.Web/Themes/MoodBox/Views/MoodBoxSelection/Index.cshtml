@@ -1,0 +1,95 @@
+@model object
+@using Nop.Core.Domain.Catalog
+@using System.Globalization
+@{
+    Layout = "_ColumnsOne";
+    dynamic selection = Model;
+    bool arabic = (bool)selection.Arabic;
+    int[] selectedIds = (int[])selection.SelectedIds;
+    string L(string en, string ar) => arabic ? ar : en;
+    NopHtml.AddTitleParts(L("Build Your MoodBox", "كوّن صندوق مودبوكس"));
+}
+<div class="mb-section mb-selection">
+    <p class="mb-kicker">MoodBox</p>
+    <h1>@L("Build Your MoodBox", "كوّن صندوق مودبوكس")</h1>
+    <p>@L("Choose one of each item and check your merchandise budget. This local selection tool uses current store prices. Visit each product to add it to your cart.", "اختر قطعة واحدة من كل منتج وتحقق من ميزانية المنتجات. تستخدم هذه الأداة أسعار المتجر الحالية. زر صفحة المنتج لإضافته إلى السلة.")</p>
+    <p>@L("Selection is calculated locally. Shipping, tax and conditional coupons are determined at checkout.", "يُحسب الاختيار محلياً. تُحدد رسوم الشحن والضريبة والقسائم المشروطة عند الدفع.")</p>
+    @if ((string)selection.Error != null) { <p role="alert" class="message-error" data-selection-feedback>@((string)selection.Error)</p> }
+    @if ((decimal?)selection.Total != null)
+    {
+        @if ((bool)selection.Suggested)
+        {
+            <p role="status" data-selection-feedback>@L("Suggested selection is checked against current prices. Review the selected items below.", "تم التحقق من الاختيار المقترح بالأسعار الحالية. راجع المنتجات المحددة أدناه.")</p>
+        }
+        <p role="status" class="mb-selection-result" data-selection-feedback>@L("Server-verified merchandise total", "مجموع المنتجات المتحقق منه على الخادم") @(((decimal)selection.Total).ToString("0.000")) JOD</p>
+    }
+    <section class="mb-selection-planner" id="mb-planner">
+        <h2>@L("Plan a selection", "خطط لاختيارك")</h2>
+        <p>@L("MoodBox AI can suggest products in the chat. To check its suggestions, find those products in the list below and select them manually. The planner does not import chat recommendations.", "يمكن لمساعد MoodBox AI اقتراح منتجات في المحادثة. للتحقق من اقتراحاته، حدد المنتجات يدوياً من القائمة أدناه. لا يستورد المخطط توصيات المحادثة تلقائياً.")</p>
+        <p>@L("Get up to three suggestions using store rules and current prices. Review them before visiting each product to add it to your cart.", "احصل على ثلاثة اقتراحات كحد أقصى وفق قواعد المتجر وأسعاره الحالية. راجعها ثم زر صفحة كل منتج لإضافته للسلة.")</p>
+        <form method="post" action="@Url.RouteUrl("MoodBox.Selection.Suggest")">
+            @Html.AntiForgeryToken()
+            <div>
+            <label for="mb-plan-budget">@L("Budget (JOD)", "الميزانية بالدينار")</label>
+            <input id="mb-plan-budget" name="budget" type="number" min="0.001" max="100000" step="0.001" required value="@((string)selection.Budget)" />
+            </div><div>
+            <label for="mb-recipient">@L("Recipient", "المستلم")</label>
+            <select id="mb-recipient" name="recipient">
+                @foreach (var o in new[] { ("self", L("Myself", "نفسي")), ("friend", L("Friend", "صديق")), ("colleague", L("Colleague", "زميل")) })
+                { <option value="@o.Item1" selected="@((string)selection.Recipient == o.Item1)">@o.Item2</option> }
+            </select>
+            </div><div>
+            <label for="mb-occasion">@L("Occasion", "المناسبة")</label>
+            <select id="mb-occasion" name="occasion">
+                @foreach (var o in new[] { ("everyday", L("Everyday", "يومية")), ("thanks", L("Thank you", "شكر")), ("birthday", L("Birthday", "عيد ميلاد")) })
+                { <option value="@o.Item1" selected="@((string)selection.Occasion == o.Item1)">@o.Item2</option> }
+            </select>
+            </div><div>
+            <label for="mb-preference">@L("Preferred category", "الفئة المفضلة")</label>
+            <select id="mb-preference" name="preference">
+                @foreach (var o in new[] { ("", L("Any", "أي فئة")), ("Relaxation & Aromatherapy", L("Relaxation & Aromatherapy", "الاسترخاء والعطور")), ("Journaling & Mindfulness", L("Journaling & Mindfulness", "التدوين واليقظة الذهنية")), ("Sleep & Comfort", L("Sleep & Comfort", "النوم والراحة")), ("Self-Care Gift Boxes", L("Self-Care Gift Boxes", "صناديق هدايا العناية بالنفس")) })
+                { <option value="@o.Item1" selected="@((string)selection.Preference == o.Item1)">@o.Item2</option> }
+            </select>
+            </div>
+            <button class="mb-button" type="submit">@L("Suggest products", "اقترح منتجات")</button>
+        </form>
+    </section>
+    <form id="mb-selection-form" method="post" autocomplete="off" action="@Url.Action("Index", "MoodBoxSelection")">
+        @Html.AntiForgeryToken()
+        <label for="mb-budget">@L("Maximum budget (JOD)", "الميزانية القصوى بالدينار")</label>
+        <input id="mb-budget" name="budget" type="number" min="0.001" max="100000" step="0.001" required value="@((string)selection.Budget)" />
+        <button class="mb-button" type="submit">@L("Check selection", "تحقق من الاختيار")</button>
+        <section class="mb-selection-summary" aria-labelledby="mb-summary-title"
+            data-empty="@L("No products selected yet.", "لم تحدد أي منتجات بعد.")"
+            data-valid="@L("Within budget", "ضمن الميزانية")"
+            data-over="@L("Over budget by", "تجاوز الميزانية بمقدار")"
+            data-budget="@L("Enter a budget to check the selection.", "أدخل الميزانية للتحقق من الاختيار.")"
+            data-remaining="@L("Remaining budget", "الميزانية المتبقية")"
+            data-total="@L("Merchandise total", "مجموع المنتجات")"
+            data-remove="@L("Remove", "إزالة")">
+            <h2 id="mb-summary-title">@L("Selected products", "المنتجات المحددة")</h2>
+            <button class="mb-button mb-selection-clear" type="button" hidden>@L("Clear all selections", "مسح جميع الاختيارات")</button>
+            <p>@L("Number selected", "عدد المنتجات المحددة") <strong id="mb-selected-count">@selectedIds.Length</strong></p>
+            <ul id="mb-selected-list"></ul>
+            <p><span data-total-label>@L("Merchandise total", "مجموع المنتجات")</span> <strong id="mb-selected-total"></strong></p>
+            <p role="status" aria-live="polite" id="mb-selection-status"></p>
+            <noscript><p>@L("Use Check selection to validate the selected products on the server.", "استخدم زر التحقق لفحص المنتجات المحددة على الخادم.")</p></noscript>
+        </section>
+        <div class="mb-selection-grid">
+        @foreach (dynamic item in (System.Collections.IEnumerable)selection.Products)
+        {
+            <article class="mb-selection-item">
+                <img src="@((string)item.Picture)" alt="" loading="lazy" width="320" height="320" />
+                <p class="mb-kicker">@((string)item.Category)</p>
+                <label><input type="checkbox" name="selectedIds" value="@((int)item.Id)"
+                    data-name="@((string)item.Name)" data-price-units="@(((long)decimal.Round((decimal)item.Price * 10000)).ToString(CultureInfo.InvariantCulture))"
+                    checked="@selectedIds.Contains((int)item.Id)" /> @((string)item.Name)</label>
+                <p>@(((decimal)item.Price).ToString("0.000")) JOD · <span dir="ltr">@((string)item.Sku)</span></p>
+                <a href="@(await NopUrl.RouteGenericUrlAsync<Product>(new { SeName = (string)item.Slug }))">@L("View product", "عرض المنتج") ↗</a>
+            </article>
+        }
+        </div>
+        <button class="mb-button" type="submit">@L("Check selection", "تحقق من الاختيار")</button>
+    </form>
+</div>
+<script src="~/Themes/MoodBox/Content/js/selection-summary.js" asp-append-version="true" defer></script>

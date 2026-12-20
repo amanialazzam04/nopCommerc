@@ -1,0 +1,46 @@
+@using System.Text.Json
+@using Nop.Core.Domain.Discounts
+@using Nop.Services.Discounts
+@using Nop.Services.Configuration
+@inject IDiscountService discounts
+@inject ISettingService settings
+@{
+    var offers = new List<(Discount Discount, bool First, decimal Minimum)>();
+    foreach (var code in new[] { "WELCOME10", "MOOD5", "SELFCARE15" })
+    {
+        var offer = (await discounts.GetAllDiscountsAsync(couponCode: code, showHidden: true, isActive: true)).FirstOrDefault();
+        if (offer == null || (offer.StartDateUtc.HasValue && offer.StartDateUtc > DateTime.UtcNow) ||
+            (offer.EndDateUtc.HasValue && offer.EndDateUtc < DateTime.UtcNow)) continue;
+        var rule = (await discounts.GetAllDiscountRequirementsAsync(offer.Id))
+            .FirstOrDefault(r => r.DiscountRequirementRuleSystemName == "DiscountRequirement.MoodBoxEligibility");
+        if (rule == null) continue;
+        var json = await settings.GetSettingByKeyAsync<string>($"MoodBox.PromotionRule.{rule.Id}");
+        if (string.IsNullOrEmpty(json)) continue;
+        using var policy = JsonDocument.Parse(json);
+        offers.Add((offer, policy.RootElement.GetProperty("FirstOrderOnly").GetBoolean(),
+            policy.RootElement.GetProperty("MinimumSubtotal").GetDecimal()));
+    }
+}
+@if (offers.Count > 0)
+{
+    <section class="mb-section mb-promotions" aria-labelledby="mb-offers-title">
+        <div class="mb-section-heading"><p class="mb-kicker">MoodBox</p><h2 id="mb-offers-title">@T("MoodBox.Promo.Heading")</h2></div>
+        <div class="mb-offer-grid">
+        @foreach (var item in offers)
+        {
+            var offer = item.Discount;
+            <article class="mb-offer">
+                <p class="mb-kicker">@T("MoodBox.Promo." + offer.CouponCode)</p>
+                <h3>@(offer.UsePercentage ? T("MoodBox.Promo.Percent", offer.DiscountPercentage.ToString("0.##")).Text : T("MoodBox.Promo.Fixed", offer.DiscountAmount.ToString("0.###")).Text)</h3>
+                <p>@(item.First ? T("MoodBox.Promo.FirstCondition").Text : item.Minimum > 0 ? T("MoodBox.Promo.MinimumCondition", item.Minimum.ToString("0.###")).Text : T("MoodBox.Promo.ProductCondition").Text)</p>
+                <p>@T("MoodBox.Promo.ExclusiveCondition")</p>
+                <div class="mb-offer-code"><code dir="ltr">@offer.CouponCode</code>
+                    <button type="button" data-copy-coupon="@offer.CouponCode" data-copied="@T("MoodBox.Promo.Copied")" data-failed="@T("MoodBox.Promo.CopyFailed")">@T("MoodBox.Promo.Copy")</button>
+                </div>
+                <span class="mb-copy-status" role="status" aria-live="polite"></span>
+            </article>
+        }
+        </div>
+    </section>
+    <script src="~/Themes/MoodBox/Content/js/promotions.js" defer></script>
+}

@@ -1,0 +1,16 @@
+@using Nop.Services.Themes
+@using Nop.Core.Domain.Catalog
+@inject IThemeContext themeContext
+@inject CatalogSettings catalogSettings
+@{
+    Layout = "";
+    var rtl = await Html.ShouldUseRtlThemeAsync();
+    // AppendCssFileParts prepends entries. Register in reverse cascade order.
+    NopHtml.AppendCssFileParts("~/Themes/MoodBox/Content/css/redesign.css", excludeFromBundle: true);
+    NopHtml.AppendCssFileParts("~/Themes/MoodBox/Content/css/moodbox.css");
+    NopHtml.AppendCssFileParts("~/lib_npm/jquery-ui-dist/jquery-ui.min.css");
+    if (catalogSettings.DisplayAllPicturesOnCatalogPages)
+        NopHtml.AppendCssFileParts("~/lib_npm/swiper/swiper-bundle.min.css");
+    NopHtml.AppendCssFileParts($"~/Themes/MoodBox/Content/css/styles{(rtl ? ".rtl" : "")}.css");
+}
+<link rel="icon" type="image/svg+xml" href="~/Themes/MoodBox/Content/images/favicon.svg" />

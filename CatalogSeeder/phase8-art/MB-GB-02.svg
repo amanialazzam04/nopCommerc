@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 720 720">
+  <defs>
+   <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f8f3ea"/><stop offset="1" stop-color="#e5d7c4"/></linearGradient>
+   <linearGradient id="amber"><stop stop-color="#82543a"/><stop offset=".45" stop-color="#be8653"/><stop offset="1" stop-color="#865638"/></linearGradient>
+   <linearGradient id="ceramic"><stop stop-color="#a7b9a5"/><stop offset=".45" stop-color="#e0e6d9"/><stop offset="1" stop-color="#9caf9a"/></linearGradient>
+   <linearGradient id="box" x2=".9" y2="1"><stop stop-color="#d6b5a5"/><stop offset="1" stop-color="#b4947d"/></linearGradient>
+  </defs><rect width="720" height="720" fill="url(#bg)"/>
+  <ellipse cx="366" cy="532" rx="292" ry="30" fill="#776c58" opacity=".13"/>
+  <path d="M70 386L353 332l310 49-283 64Z" fill="#d5b79e" stroke="#a98e7d" stroke-width="3"/>
+<path d="M70 386v88l310 66 283-68v-91l-283 64Z" fill="url(#box)" stroke="#a98e7d" stroke-width="3"/>
+<path d="M380 445v95" stroke="#a98e7d" stroke-width="3"/>
+<path d="M107 382L354 342l260 40-235 50Z" fill="#f5e9d8" stroke="#bfa38d" stroke-width="2"/><g transform="translate(196 258) scale(2.05)">
+<path d="M0 16L98 0l47 23-98 20Z" fill="#b4c2aa" stroke="#78927a" stroke-width="2"/>
+<path d="M0 16v39l47 24 98-19V23L47 43Z" fill="#91a58e" stroke="#78927a" stroke-width="2"/>
+<path d="M0 36l47 24 98-20 M47 43v36" fill="none" stroke="#667e66" stroke-width="2"/>
+<path d="M57 43l77-15m-77 25l77-15" stroke="#c5d1bc" stroke-width="2"/></g><g transform="translate(390 268) scale(1.35)">
+<path d="M14 0h36v56l23 22q8 14-5 22H45L8 74Q0 66 4 55Z" fill="#d6b5a5" stroke="#a58579" stroke-width="2"/>
+<path d="M19 9h29m-31 8h31" stroke="#f1dbcf" stroke-width="3"/>
+<path d="M44 12h36v50l24 20q10 16-4 23H79L40 78q-8-9-4-20Z" fill="#b99d8e" stroke="#a58579" stroke-width="2"/></g>
+  <path d="M60 624h600" stroke="#b5a58d" stroke-width="1"/>
+  <text x="360" y="657" text-anchor="middle" font-family="Georgia,serif" font-size="18" letter-spacing="3" fill="#35483d">MOODBOX · CONTENTS ILLUSTRATION</text>
+  </svg>

@@ -1,0 +1,66 @@
+@using Nop.Core.Domain.Catalog
+@using Nop.Web.Factories
+@inject ICatalogModelFactory catalogFactory
+@inject Nop.Web.Framework.Mvc.Routing.INopUrlHelper NopUrl
+@{
+    Layout = "_ColumnsOne";
+    var categories = await catalogFactory.PrepareHomepageCategoryModelsAsync();
+    NopHtml.AppendPageCssClassParts("html-home-page");
+}
+<div class="page home-page mb-home">
+    <section class="mb-hero" aria-labelledby="mb-hero-title">
+        <div class="mb-hero-copy">
+            <p class="mb-kicker">@T("MoodBox.Ritual")</p>
+            <h1 id="mb-hero-title">@T("MoodBox.Hero")</h1>
+            <p>@T("MoodBox.HeroText")</p>
+            <a class="mb-button" href="#collections">@T("MoodBox.Explore") <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="mb-hero-art"><img src="~/Themes/MoodBox/Content/images/hero-still-life.svg" alt="" width="760" height="570" /></div>
+    </section>
+    @await Html.PartialAsync("_MoodBoxPromotions")
+    <section id="collections" class="mb-section" aria-labelledby="mb-collections-title">
+        <div class="mb-section-heading"><h2 id="mb-collections-title">@T("MoodBox.Find")</h2></div>
+        <div class="mb-category-grid">
+            @foreach (var item in categories)
+            {
+                var link = await NopUrl.RouteGenericUrlAsync<Category>(new { SeName = item.SeName });
+                <article class="mb-category">
+                    <a href="@link">
+                        <img src="@item.PictureModel.ImageUrl" alt="" width="320" height="320" loading="lazy" />
+                        <h3>@item.Name</h3>
+                    </a>
+                </article>
+            }
+        </div>
+    </section>
+    <section class="mb-section mb-featured">
+        <div class="mb-section-heading"><h2>@T("MoodBox.Featured")</h2></div>
+        @await Component.InvokeAsync(typeof(HomepageProductsViewComponent))
+    </section>
+    <section class="mb-section mb-curated">
+        <div><h2>@T("MoodBox.Curated")</h2></div>
+        <div class="mb-curated-links">
+            @foreach (var item in categories.Take(3))
+            {
+                <a href="@(await NopUrl.RouteGenericUrlAsync<Category>(new { SeName = item.SeName }))">@item.Name <span aria-hidden="true">↗</span></a>
+            }
+        </div>
+    </section>
+    @if (categories.Count > 3)
+    {
+        var gift = categories[3];
+        <section class="mb-section mb-gift-feature">
+            <img src="@gift.PictureModel.ImageUrl" alt="" width="320" height="320" loading="lazy" />
+            <div><h2>@T("MoodBox.Gift")</h2><p>@T("MoodBox.GiftText")</p>
+            <a class="mb-button" href="@(await NopUrl.RouteGenericUrlAsync<Category>(new { SeName = gift.SeName }))">@gift.Name</a></div>
+        </section>
+    }
+    <section class="mb-ai">
+        <div><h2>@T("MoodBox.AI")</h2><p>@T("MoodBox.AIText")</p></div>
+        <a class="mb-button" href="/build-your-moodbox">@((await workContext.GetWorkingLanguageAsync()).Rtl ? "كوّن صندوق مودبوكس" : "Build Your MoodBox") ↗</a>
+    </section>
+    <section id="our-story" class="mb-section mb-story">
+        <div><p class="mb-kicker">@T("MoodBox.Story")</p><h2>@T("MoodBox.Brand")</h2></div>
+        <div><p>@T("MoodBox.StoryText")</p><a href="~/moodbox-about">@T("MoodBox.About")</a></div>
+    </section>
+</div>

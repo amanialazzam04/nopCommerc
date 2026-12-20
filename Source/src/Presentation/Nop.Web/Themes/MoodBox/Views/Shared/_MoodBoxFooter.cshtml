@@ -1,0 +1,30 @@
+@using Nop.Core.Http
+@inject Nop.Web.Framework.Mvc.Routing.INopUrlHelper NopUrl
+<footer class="footer mb-footer">
+    <div class="mb-footer-grid">
+        <section>
+            <h2>@T("MoodBox.Information")</h2>
+            <a href="@(await NopUrl.RouteTopicUrlAsync("MoodBox-moodbox-about"))">@T("MoodBox.About")</a>
+            <a href="@(await NopUrl.RouteTopicUrlAsync("MoodBox-moodbox-faq"))">@T("MoodBox.FAQ")</a>
+            <a href="@(await NopUrl.RouteTopicUrlAsync("MoodBox-moodbox-terms"))">@T("MoodBox.Terms")</a>
+            <a href="@(await NopUrl.RouteTopicUrlAsync("MoodBox-moodbox-privacy"))">@T("MoodBox.Privacy")</a>
+        </section>
+        <section>
+            <h2>@T("MoodBox.Help")</h2>
+            <a href="@(Url.RouteUrl(NopRouteNames.General.CONTACT_US))">@T("MoodBox.Contact")</a>
+            <a href="@(await NopUrl.RouteTopicUrlAsync("MoodBox-moodbox-shipping"))">@T("MoodBox.Shipping")</a>
+            <a href="@(await NopUrl.RouteTopicUrlAsync("MoodBox-moodbox-returns"))">@T("MoodBox.Returns")</a>
+        </section>
+        <section class="mb-footer-newsletter">
+            <h2>@T("MoodBox.Newsletter")</h2>
+            <p>@T("MoodBox.NewsletterText")</p>
+            @await Component.InvokeAsync(typeof(NewsLetterBoxViewComponent))
+        </section>
+    </div>
+    <div class="mb-footer-bottom">
+        <span>@T("Content.CopyrightNotice", DateTime.Now.Year, "MoodBox")</span>
+        <span>@T("MoodBox.PoweredBy") <a href="https://www.nopcommerce.com">nopCommerce</a></span>
+    </div>
+</footer>
+
+

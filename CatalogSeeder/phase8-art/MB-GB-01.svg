@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 720 720">
+  <defs>
+   <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f8f3ea"/><stop offset="1" stop-color="#e5d7c4"/></linearGradient>
+   <linearGradient id="amber"><stop stop-color="#82543a"/><stop offset=".45" stop-color="#be8653"/><stop offset="1" stop-color="#865638"/></linearGradient>
+   <linearGradient id="ceramic"><stop stop-color="#a7b9a5"/><stop offset=".45" stop-color="#e0e6d9"/><stop offset="1" stop-color="#9caf9a"/></linearGradient>
+   <linearGradient id="box" x2=".9" y2="1"><stop stop-color="#d6b5a5"/><stop offset="1" stop-color="#b4947d"/></linearGradient>
+  </defs><rect width="720" height="720" fill="url(#bg)"/>
+  <ellipse cx="366" cy="532" rx="292" ry="30" fill="#776c58" opacity=".13"/>
+  <path d="M70 386L353 332l310 49-283 64Z" fill="#d5b79e" stroke="#a98e7d" stroke-width="3"/>
+<path d="M70 386v88l310 66 283-68v-91l-283 64Z" fill="url(#box)" stroke="#a98e7d" stroke-width="3"/>
+<path d="M380 445v95" stroke="#a98e7d" stroke-width="3"/>
+<path d="M107 382L354 342l260 40-235 50Z" fill="#f5e9d8" stroke="#bfa38d" stroke-width="2"/><g transform="translate(200 225) scale(1.35)">
+<ellipse cx="52" cy="110" rx="53" ry="12" fill="#35483d" opacity=".13"/>
+<path d="M7 30 L15 103 Q52 119 89 103 L97 30Z" fill="url(#amber)" stroke="#825a40" stroke-width="2"/>
+<ellipse cx="52" cy="30" rx="45" ry="13" fill="#f2dcc0" stroke="#825a40" stroke-width="2"/>
+<path d="M52 28v-10" stroke="#554435" stroke-width="3"/><path d="M52 19 Q38 10 53 0 Q65 12 52 19" fill="#e9a34e"/>
+<rect x="24" y="55" width="57" height="32" rx="2" fill="#f5f0e8"/><path d="M35 68h34 M39 75h26" stroke="#78927a" stroke-width="2"/>
+</g><g transform="translate(418 236) scale(1.2)">
+<rect x="17" y="29" width="54" height="90" rx="13" fill="url(#amber)" stroke="#825a40" stroke-width="2"/>
+<rect x="25" y="9" width="38" height="27" rx="4" fill="#35483d"/><path d="M31 13v18m8-18v18m8-18v18m8-18v18" stroke="#78927a"/>
+<rect x="23" y="58" width="42" height="35" fill="#f5f0e8"/><path d="M30 71h28m-23 7h18" stroke="#78927a" stroke-width="2"/></g>
+  <path d="M60 624h600" stroke="#b5a58d" stroke-width="1"/>
+  <text x="360" y="657" text-anchor="middle" font-family="Georgia,serif" font-size="18" letter-spacing="3" fill="#35483d">MOODBOX · CONTENTS ILLUSTRATION</text>
+  </svg>

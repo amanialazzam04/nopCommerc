@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+<PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable></PropertyGroup>
+<ItemGroup>
+  <ProjectReference Include="../Source/src/Plugins/Nop.Plugin.Widgets.Jotform/Nop.Plugin.Widgets.Jotform.csproj" Private="false" />
+  <ProjectReference Include="../Source/src/Presentation/Nop.Web/Nop.Web.csproj" />
+  <ProjectReference Include="../Source/src/Plugins/Nop.Plugin.Shipping.FixedByWeightByTotal/Nop.Plugin.Shipping.FixedByWeightByTotal.csproj" Private="false" />
+  <ProjectReference Include="../Source/src/Plugins/Nop.Plugin.Payments.CheckMoneyOrder/Nop.Plugin.Payments.CheckMoneyOrder.csproj" Private="false" />
+</ItemGroup>
+</Project>

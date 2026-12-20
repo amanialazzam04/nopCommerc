@@ -1,0 +1,11 @@
+{
+  "Group": "Shipping rate computation",
+  "FriendlyName": "MoodBox discounted subtotal shipping",
+  "SystemName": "Shipping.MoodBoxDiscountedSubtotal",
+  "Version": "1.0",
+  "SupportedVersions": ["5.00"],
+  "Author": "MoodBox",
+  "DisplayOrder": 20,
+  "FileName": "MoodBox.Promotions.Shipping.dll",
+  "Description": "Uses the existing fixed-rate records with the discounted, tax-exclusive merchandise subtotal."
+}

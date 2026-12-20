@@ -1,0 +1,32 @@
+@model MoodBox.Promotions.Rules.PromotionRuleModel
+@{ Layout = ""; }
+<div class="form-group">
+    <label><input type="checkbox" id="mbRegistered@(Model.RequirementId)" checked="@Model.RegisteredOnly" /> Registered customers only</label><br />
+    <label><input type="checkbox" id="mbFirst@(Model.RequirementId)" checked="@Model.FirstOrderOnly" /> First non-cancelled order only</label><br />
+    <label><input type="checkbox" id="mbExclusive@(Model.RequirementId)" checked="@Model.Exclusive" /> Cannot combine with other coupons</label><br />
+    <label><input type="checkbox" id="mbProducts@(Model.RequirementId)" checked="@Model.RequireEligibleProducts" /> Require an assigned product in the cart</label><br />
+    <label>Minimum merchandise subtotal excluding tax (JOD)
+        <input type="number" min="0" step="0.001" id="mbMinimum@(Model.RequirementId)" value="@Model.MinimumSubtotal.ToString(System.Globalization.CultureInfo.InvariantCulture)" />
+    </label>
+</div>
+<button type="button" class="btn btn-primary" id="mbSave@(Model.RequirementId)">Save</button>
+<span id="mbResult@(Model.RequirementId)" role="status"></span>
+<script>
+$('#mbSave@(Model.RequirementId)').on('click', function () {
+    var data = {
+        DiscountId: @Model.DiscountId, RequirementId: @Model.RequirementId,
+        RegisteredOnly: $('#mbRegistered@(Model.RequirementId)').prop('checked'),
+        FirstOrderOnly: $('#mbFirst@(Model.RequirementId)').prop('checked'),
+        Exclusive: $('#mbExclusive@(Model.RequirementId)').prop('checked'),
+        RequireEligibleProducts: $('#mbProducts@(Model.RequirementId)').prop('checked'),
+        MinimumSubtotal: $('#mbMinimum@(Model.RequirementId)').val()
+    };
+    addAntiForgeryToken(data);
+    $.post('@Url.Action("Configure", "MoodBoxPromotionRule", new { area = "Admin" })', data)
+      .done(function (result) {
+          $('#mbResult@(Model.RequirementId)').text('Saved');
+          if (@Model.RequirementId === 0)
+              $('#discountRequirementContainer').trigger('nopnewdiscountruleadded', [result.NewRequirementId]);
+      }).fail(function () { $('#mbResult@(Model.RequirementId)').text('Could not save'); });
+});
+</script>

@@ -1,0 +1,17 @@
+@model CustomerNavigationModel
+<nav class="mb-account-nav" aria-label="@T("Account.Navigation")">
+    <h2>@T("Account.MyAccount")</h2>
+    <ul>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.AccountNavigationBefore, additionalData = Model })
+        @foreach (var item in Model.CustomerNavigationItems)
+        {
+            var icon = item.ItemClass switch { "customer-info" => "info", "customer-addresses" => "address", "customer-orders" => "orders", "change-password" => "lock", _ => "other" };
+            <li class="@item.ItemClass @(Model.SelectedTab == item.Tab ? "active" : "inactive")">
+                <a href="@Url.RouteUrl(item.RouteName)" aria-current="@(Model.SelectedTab == item.Tab ? "page" : null)">
+                    @await Html.PartialAsync("_MoodBoxIcon", icon)<span>@item.Title</span>
+                </a>
+            </li>
+        }
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.AccountNavigationAfter, additionalData = Model })
+    </ul>
+</nav>

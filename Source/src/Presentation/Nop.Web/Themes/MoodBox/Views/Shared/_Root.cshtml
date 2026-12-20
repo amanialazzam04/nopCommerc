@@ -1,0 +1,58 @@
+@using Nop.Core.Domain.Catalog
+@using Nop.Web.Factories
+@inject ICatalogModelFactory catalogFactory
+@inject Nop.Web.Framework.Mvc.Routing.INopUrlHelper NopUrl
+@using Nop.Core.Http
+@using Nop.Services.Catalog
+@inject ICategoryService categoryService
+@{
+    Layout = "_Root.Head";
+}
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.BodyStartHtmlTagAfter })
+@{ await Html.RenderPartialAsync("_Notifications"); }
+@{ await Html.RenderPartialAsync("_JavaScriptDisabledWarning"); }
+<div class="master-wrapper-page">
+    @await Component.InvokeAsync(typeof(AdminHeaderLinksViewComponent))
+    @{ await Html.RenderPartialAsync("_Header"); }
+    <div class="header-menu mb-nav">
+        <nav aria-label="@T("MoodBox.Collections")">
+            <a href="@Url.RouteUrl(NopRouteNames.General.HOMEPAGE)">@T("MoodBox.Home")</a>
+            <details class="mb-collections-menu">
+                <summary>@T("MoodBox.Collections")</summary>
+                <div class="mb-menu-links">
+                    <a href="/#collections">@T("MoodBox.AllCollections")</a>
+                    @foreach (var category in await catalogFactory.PrepareHomepageCategoryModelsAsync())
+                    {
+                        <a href="@(await NopUrl.RouteGenericUrlAsync<Category>(new { SeName = category.SeName }))">@category.Name</a>
+                    }
+                </div>
+            </details>
+            <a href="/#our-story">@T("MoodBox.Story")</a>
+            <a href="/build-your-moodbox">@T("MoodBox.UI.BuildBox")</a>
+        </nav>
+    </div>
+    <main class="master-wrapper-content" id="main">
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ContentBefore })
+
+        @if (IsSectionDefined("Breadcrumb"))
+        {
+            @RenderSection("Breadcrumb") 
+        }
+        <div class="master-column-wrapper">
+            @RenderBody()
+        </div>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ContentAfter })
+    </main>
+    <div class="mb-footer-brand"><img src="~/Themes/MoodBox/Content/images/logo-light.svg" alt="MoodBox" width="180" height="48" /><p>@T("MoodBox.Brand")</p></div>
+    @await Html.PartialAsync("_MoodBoxFooter")
+</div>
+@await Component.InvokeAsync(typeof(EuCookieLawViewComponent))
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.BodyEndHtmlTagBefore })
+
+
+
+
+
+
+
+

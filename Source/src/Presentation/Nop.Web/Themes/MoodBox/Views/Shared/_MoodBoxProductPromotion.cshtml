@@ -1,0 +1,15 @@
+@model int
+@using Nop.Services.Discounts
+@using Nop.Services.Catalog
+@inject IDiscountService discounts
+@inject IProductService products
+@{
+    var offer = (await discounts.GetAllDiscountsAsync(couponCode: "SELFCARE15", showHidden: true, isActive: true)).FirstOrDefault();
+    var available = offer != null && (!offer.StartDateUtc.HasValue || offer.StartDateUtc <= DateTime.UtcNow)
+        && (!offer.EndDateUtc.HasValue || offer.EndDateUtc >= DateTime.UtcNow)
+        && await products.GetDiscountAppliedToProductAsync(Model, offer.Id) != null;
+}
+@if (available)
+{
+    <span class="mb-product-promo">@T("MoodBox.Promo.ProductLabel")</span>
+}

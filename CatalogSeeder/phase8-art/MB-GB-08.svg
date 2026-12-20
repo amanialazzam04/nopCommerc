@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 720 720">
+  <defs>
+   <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f8f3ea"/><stop offset="1" stop-color="#e5d7c4"/></linearGradient>
+   <linearGradient id="amber"><stop stop-color="#82543a"/><stop offset=".45" stop-color="#be8653"/><stop offset="1" stop-color="#865638"/></linearGradient>
+   <linearGradient id="ceramic"><stop stop-color="#a7b9a5"/><stop offset=".45" stop-color="#e0e6d9"/><stop offset="1" stop-color="#9caf9a"/></linearGradient>
+   <linearGradient id="box" x2=".9" y2="1"><stop stop-color="#d6b5a5"/><stop offset="1" stop-color="#b4947d"/></linearGradient>
+  </defs><rect width="720" height="720" fill="url(#bg)"/>
+  <ellipse cx="366" cy="532" rx="292" ry="30" fill="#776c58" opacity=".13"/>
+  <path d="M70 386L353 332l310 49-283 64Z" fill="#d5b79e" stroke="#a98e7d" stroke-width="3"/>
+<path d="M70 386v88l310 66 283-68v-91l-283 64Z" fill="url(#box)" stroke="#a98e7d" stroke-width="3"/>
+<path d="M380 445v95" stroke="#a98e7d" stroke-width="3"/>
+<path d="M107 382L354 342l260 40-235 50Z" fill="#f5e9d8" stroke="#bfa38d" stroke-width="2"/><g transform="translate(209 231) scale(1.4) rotate(-8)">
+<rect x="0" y="0" width="108" height="144" rx="5" fill="#526c58"/>
+<path d="M9 8v126h94" fill="none" stroke="#a5b49c" stroke-width="2"/>
+<path d="M17 134h85v7H17z" fill="#eee4d3"/>
+<path d="M25 30h65m-65 17h65m-65 17h65m-65 17h65m-65 17h65" stroke="#dce5d5" stroke-width="2"/></g><g transform="translate(440 255) scale(1.4) rotate(17)">
+<rect width="12" height="119" rx="5" fill="#35483d"/><path d="M0 117l6 15 6-15" fill="#b79770"/><path d="M10 8v32" stroke="#d6b5a5" stroke-width="3"/></g>
+  <path d="M60 624h600" stroke="#b5a58d" stroke-width="1"/>
+  <text x="360" y="657" text-anchor="middle" font-family="Georgia,serif" font-size="18" letter-spacing="3" fill="#35483d">MOODBOX · CONTENTS ILLUSTRATION</text>
+  </svg>

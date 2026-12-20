@@ -1,0 +1,29 @@
+@using Nop.Core.Http
+@model ShoppingCartModel
+@{
+    Layout = "_ColumnsOne";
+    NopHtml.AddTitleParts(T("PageTitle.ShoppingCart").Text);
+    NopHtml.AppendPageCssClassParts("html-shopping-cart-page");
+}
+@if (!Model.OnePageCheckoutEnabled)
+{
+    @await Component.InvokeAsync(typeof(CheckoutProgressViewComponent), new { step = CheckoutProgressStep.Cart })
+}
+<div class="page shopping-cart-page">
+    <div class="page-title"><h1>@T("ShoppingCart")</h1></div>
+    <div class="page-body">
+        @if (Model.Items.Count == 0)
+        {
+            <section class="mb-cart-empty" aria-labelledby="mb-cart-empty-title">
+                <span class="mb-kicker">MoodBox</span>
+                <h2 id="mb-cart-empty-title">@T("ShoppingCart.CartIsEmpty")</h2>
+                <p>@T("MoodBox.CartEmptyText")</p>
+                <a class="mb-button" href="@Url.RouteUrl(NopRouteNames.General.HOMEPAGE)#collections">@T("ShoppingCart.ContinueShopping")</a>
+            </section>
+        }
+        else
+        {
+            @await Component.InvokeAsync(typeof(OrderSummaryViewComponent), new { overriddenModel = Model })
+        }
+    </div>
+</div>

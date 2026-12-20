@@ -1,0 +1,21 @@
+<header class="header mb-header">
+    <a class="skip" href="#main">@T("Header.SkipNavigation.Text")</a>
+    <div class="mb-announcement">MoodBox <span aria-hidden="true">·</span> @T("MoodBox.Brand")</div>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderBefore })
+    <div class="mb-header-main">
+        <a class="mb-header-logo" href="@Url.RouteUrl(NopRouteNames.General.HOMEPAGE)" aria-label="@T("MoodBox.Home")"><img src="~/Themes/MoodBox/Content/images/logo.svg" alt="MoodBox" width="180" height="49" /></a>
+        <div role="search" class="search-box store-search-box">@await Component.InvokeAsync(typeof(SearchBoxViewComponent))</div>
+        <div class="mb-header-actions">
+            <div class="header-links-wrapper">
+                @await Component.InvokeAsync(typeof(HeaderLinksViewComponent))
+                @await Component.InvokeAsync(typeof(FlyoutShoppingCartViewComponent))
+            </div>
+            <div class="header-selectors-wrapper">
+                @await Component.InvokeAsync(typeof(TaxTypeSelectorViewComponent))
+                @await Component.InvokeAsync(typeof(CurrencySelectorViewComponent))
+                @await Component.InvokeAsync(typeof(LanguageSelectorViewComponent))
+            </div>
+        </div>
+    </div>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderAfter })
+</header>

@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "moodbox-about",
+    "title": "About MoodBox",
+    "arabicTitle": "عن مودبوكس",
+    "body": "<p>MoodBox brings together thoughtful essentials for everyday self-care and meaningful gifts. Our collections span aromatherapy, journaling, comfort and curated gift boxes.</p><h2>Our approach</h2><p>We believe small rituals deserve thoughtful choices. Explore the collections to find a moment that feels like yours.</p>",
+    "arabicBody": "<p>يجمع مودبوكس مستلزمات مختارة للعناية اليومية والهدايا ذات المعنى. تشمل مجموعاتنا العطور والتدوين والراحة وصناديق الهدايا.</p><h2>فكرتنا</h2><p>نؤمن بأن الطقوس الصغيرة تستحق خيارات مدروسة. استكشف المجموعات واختر ما يناسب لحظاتك.</p>"
+  },
+  {
+    "slug": "moodbox-faq",
+    "title": "Frequently Asked Questions",
+    "arabicTitle": "الأسئلة الشائعة",
+    "body": "<h2>What is in a gift box?</h2><p>Each box has its own selection. Check the product description for the included items.</p><h2>Can I save items for later?</h2><p>Use the wishlist on a product page to keep a list of items you are considering.</p><h2>How can I ask a question?</h2><p>Visit Contact Us to send us your question.</p>",
+    "arabicBody": "<h2>ماذا يحتوي صندوق الهدية؟</h2><p>لكل صندوق تشكيلة خاصة. راجع وصف المنتج لمعرفة محتوياته.</p><h2>هل يمكنني حفظ المنتجات لوقت لاحق؟</h2><p>استخدم قائمة الأمنيات في صفحة المنتج لحفظ اختياراتك.</p><h2>كيف أطرح سؤالاً؟</h2><p>زر صفحة اتصل بنا لإرسال سؤالك.</p>"
+  },
+  {
+    "slug": "moodbox-shipping",
+    "title": "Shipping Information",
+    "arabicTitle": "معلومات الشحن",
+    "body": "<p>Demonstration delivery is available within Jordan. Shipping is 2 JOD in Irbid, 3 JOD in Amman and 4 JOD in other governorates.</p><p>Eligible orders with a shippable subtotal of 50 JOD or more receive free shipping. Cash on delivery is available for this demonstration. No carrier or delivery schedule is connected.</p><p>Contact MoodBox for questions about returns.</p>",
+    "arabicBody": "<p>يتوفر التوصيل التجريبي داخل الأردن. رسوم الشحن ديناران في إربد و3 دنانير في عمّان و4 دنانير في باقي المحافظات.</p><p>الشحن مجاني للطلبات المؤهلة التي تبلغ قيمة منتجاتها القابلة للشحن 50 ديناراً أو أكثر. يتوفر الدفع نقداً عند الاستلام في هذه التجربة. لا يوجد ربط بشركة شحن أو جدول تسليم.</p><p>تواصل مع مودبوكس للاستفسار عن الإرجاع.</p>"
+  },
+  {
+    "slug": "moodbox-returns",
+    "title": "Return and Refund Policy",
+    "arabicTitle": "سياسة الإرجاع والاسترداد",
+    "body": "<p>To request a return, contact us with your order reference and a description of the issue. We will review the request and explain the next steps.</p><p>Opened personal-care items may require special handling for hygiene reasons. Applicable consumer rights remain unaffected. Refund timing depends on the payment method and the outcome of the review.</p>",
+    "arabicBody": "<p>لطلب الإرجاع، تواصل معنا مع رقم الطلب ووصف المشكلة. سنراجع الطلب ونوضح الخطوات التالية.</p><p>قد تتطلب منتجات العناية الشخصية المفتوحة معالجة خاصة لأسباب صحية. تبقى حقوق المستهلك المعمول بها محفوظة. تعتمد مدة الاسترداد على وسيلة الدفع ونتيجة المراجعة.</p>"
+  },
+  {
+    "slug": "moodbox-privacy",
+    "title": "Privacy Policy",
+    "arabicTitle": "سياسة الخصوصية",
+    "body": "<p>We use information you provide to manage your account, respond to inquiries and support orders. Newsletter preferences can be changed through the subscription controls.</p><h2>Your information</h2><p>Contact us for questions about access, correction or deletion. Some records may need to be retained to meet legal obligations.</p>",
+    "arabicBody": "<p>نستخدم المعلومات التي تقدمها لإدارة حسابك والرد على الاستفسارات ودعم الطلبات. يمكنك تغيير تفضيلات النشرة عبر أدوات الاشتراك.</p><h2>معلوماتك</h2><p>تواصل معنا للاستفسار عن الوصول إلى بياناتك أو تصحيحها أو حذفها. قد يلزم الاحتفاظ ببعض السجلات للوفاء بالالتزامات القانونية.</p>"
+  },
+  {
+    "slug": "moodbox-terms",
+    "title": "Terms and Conditions",
+    "arabicTitle": "الشروط والأحكام",
+    "body": "<p>Use MoodBox responsibly and provide accurate information when creating an account or placing an order. Product availability and prices may change.</p><p>Review the information shown before submitting an order. For questions about an order or these terms, contact us. Applicable consumer protections remain in effect.</p>",
+    "arabicBody": "<p>استخدم مودبوكس بمسؤولية وقدم معلومات صحيحة عند إنشاء حساب أو تقديم طلب. قد تتغير الأسعار وتوافر المنتجات.</p><p>راجع المعلومات المعروضة قبل إرسال الطلب. للاستفسار عن الطلبات أو هذه الشروط، تواصل معنا. تبقى حقوق المستهلك المعمول بها سارية.</p>"
+  }
+]

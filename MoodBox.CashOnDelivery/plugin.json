@@ -1,0 +1,11 @@
+{
+  "Group": "Payment methods",
+  "FriendlyName": "Cash on Delivery",
+  "SystemName": "Payments.MoodBoxCashOnDelivery",
+  "Version": "1.0",
+  "SupportedVersions": ["5.00"],
+  "Author": "MoodBox",
+  "DisplayOrder": 1,
+  "FileName": "MoodBox.CashOnDelivery.dll",
+  "Description": "Offline cash collection on delivery. Payment remains pending until collected."
+}

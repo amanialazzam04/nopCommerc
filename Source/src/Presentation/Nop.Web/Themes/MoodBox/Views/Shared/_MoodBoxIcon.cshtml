@@ -1,0 +1,14 @@
+@model string
+@{
+    var drawing = Model switch
+    {
+        "info" => "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8v-2c0-3 3-5 7-5s7 2 7 5v2",
+        "address" => "M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
+        "orders" => "M5 7 12 3l7 4v10l-7 4-7-4V7Zm0 0 7 4 7-4M12 11v10",
+        "lock" => "M6 10h12v10H6V10Zm2 0V7a4 4 0 0 1 8 0v3M12 14v3",
+        "heart" => "M20 8c0 5-8 11-8 11S4 13 4 8a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2Z",
+        "remove" => "M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10 10v7m4-7v7",
+        _ => "M5 5h6v6H5zM13 5h6v6h-6zM5 13h6v6H5zM13 13h6v6h-6z"
+    };
+}
+<svg class="mb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="@drawing" /></svg>

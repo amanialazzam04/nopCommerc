@@ -1,0 +1,11 @@
+{
+  "Group": "Discount requirements",
+  "FriendlyName": "MoodBox promotion eligibility",
+  "SystemName": "DiscountRequirement.MoodBoxEligibility",
+  "Version": "1.0",
+  "SupportedVersions": ["5.00"],
+  "Author": "MoodBox",
+  "DisplayOrder": 20,
+  "FileName": "MoodBox.Promotions.Rules.dll",
+  "Description": "Registered customer, first order, minimum subtotal and coupon exclusivity rules."
+}
